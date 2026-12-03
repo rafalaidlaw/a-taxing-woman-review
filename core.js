@@ -18,6 +18,7 @@ const state = {
   offline: false,           // the last save could not reach the local server
   server: false,
   lan: [],                  // the app's addresses on this network, for a phone (serve --lan)
+  fileEdits: {},            // review/edits.json as loaded (online: the edits published with the site)
 };
 // what the view does when edits change; app.js and mobile.js fill these in
 const ui = { changed() {}, flash() {}, synced(uid) {} };
@@ -195,6 +196,11 @@ async function loadEditsFile(f) {
   autosave();
 }
 
+// edits made in this browser that review/edits.json doesn't have (online: they exist only here)
+function browserOnly() {
+  return Object.entries(state.edits).filter(([u, ed]) => (state.fileEdits[u] || {}).t !== ed.t).length;
+}
+
 function countEdited() {
   return Object.entries(state.edits).filter(([uid, ed]) => { const e = state.byUid.get(uid); return !e || ed.text !== e.text; }).length;
 }
@@ -238,6 +244,7 @@ async function loadAll() {
   try { state.applied = await getJSON("applied.json"); } catch { /* nothing applied yet */ }
   let fileEdits = {};
   try { fileEdits = await getJSON("edits.json"); } catch { /* none saved yet */ }
+  state.fileEdits = mergeEdits(fileEdits);
   state.edits = mergeEdits(fileEdits, storedEdits());
   writeLocal();                                    // (drops edits already applied to the script)
   return fileEdits;

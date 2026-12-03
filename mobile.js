@@ -220,7 +220,11 @@ let tickTimer = null;
 function changed() {
   const b = $("#saveState");
   let text, cls;
-  if (!state.server) { text = countEdited() ? "On this phone" : "Not saved here"; cls = "local"; }
+  if (!state.server) {                               // online (no server): Save downloads edits.json
+    const n = browserOnly();
+    text = n ? `${n} on phone only` : "Online";
+    cls = n ? "local" : "";
+  }
   else if (state.offline) { text = "Offline: on phone"; cls = "warn"; }
   else if (state.dirty) { text = "Saving…"; cls = "busy"; }
   else { text = "Saved"; cls = "ok"; }
