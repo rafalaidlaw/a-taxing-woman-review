@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>A Taxing Woman: dialogue review</title>
+<link rel="stylesheet" href="style.css">
+<script>
+// on a phone, open the one-line-at-a-time view (index.html?list keeps this list)
+if (matchMedia("(max-width: 760px) and (pointer: coarse)").matches && !new URLSearchParams(location.search).has("list"))
+  location.replace("mobile.html" + location.hash);
+</script>
+</head>
+<body>
+<header id="top">
+  <div class="bar">
+    <h1>A Taxing Woman <span>dialogue review</span></h1>
+    <div class="counts" id="counts"></div>
+    <div class="buttons">
+      <button id="save" class="primary" title="Ctrl+S">Save</button>
+      <button id="download" title="Download your edits as edits.json">Download edits</button>
+      <label class="button" title="Load an edits.json file">Load edits<input type="file" id="load" accept=".json,application/json" hidden></label>
+      <a class="button" href="mobile.html" title="One line at a time, for a phone">Phone view</a>
+    </div>
+  </div>
+  <div class="bar filters">
+    <select id="stage" aria-label="Stage"></select>
+    <select id="status" aria-label="Status">
+      <option value="">Any status</option>
+      <option value="discuss">discuss</option>
+      <option value="draft">draft</option>
+      <option value="reviewed">reviewed</option>
+      <option value="final">final</option>
+    </select>
+    <input id="search" type="search" placeholder="Search text, speaker, line id…" aria-label="Search">
+    <label><input type="checkbox" id="editedOnly"> Edited only</label>
+    <label><input type="checkbox" id="showStock"> Stock replies</label>
+    <span id="mode" class="mode"></span>
+  </div>
+</header>
+<main id="list"><p class="loading">Loading…</p></main>
+<div id="lightbox" hidden><img alt=""></div>
+<script src="core.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

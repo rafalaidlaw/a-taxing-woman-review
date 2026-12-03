@@ -1,0 +1,111 @@
+/* Phone view (mobile.html): one line at a time. Builds on style.css (colours, buttons, badges). */
+html, body.phone { height: 100%; overflow: hidden; overscroll-behavior: none; }
+body.phone { touch-action: manipulation; -webkit-tap-highlight-color: transparent; }
+
+#app {
+  position: fixed; left: 0; right: 0; top: var(--vtop, 0px); height: var(--vh, 100dvh);
+  max-width: 720px; margin: 0 auto; display: flex; flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+button:disabled { opacity: .35; cursor: default; }
+
+/* top bar: menu, where we are, save state */
+.mtop { flex: none; display: flex; align-items: center; gap: 8px; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+.icon { min-width: 40px; height: 36px; padding: 0 8px; font-size: 18px; line-height: 1; }
+.where { flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; font-weight: 600; font-variant-numeric: tabular-nums; }
+.savestate { height: 30px; padding: 0 10px; border-radius: 15px; font-size: 13px; white-space: nowrap; }
+.savestate.ok { color: var(--edited); border-color: var(--edited); }
+.savestate.busy { color: var(--accent); border-color: var(--accent); }
+.savestate.warn, .savestate.local { color: var(--warn); border-color: var(--warn); }
+
+/* the screenshot takes whatever height is left */
+.mshot { position: relative; flex: 1 1 0; min-height: 60px; display: grid; place-items: center; background: #000; overflow: hidden; touch-action: none; user-select: none; }
+.mshot img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; image-rendering: pixelated; display: block; -webkit-user-drag: none; }
+.mshot .none { color: var(--muted); font-size: 14px; padding: 16px; text-align: center; }
+
+/* the text */
+.medit { flex: none; display: flex; flex-direction: column; gap: 6px; padding: 8px 10px 6px; border-top: 1px solid var(--line); }
+.medit .meta { flex-wrap: nowrap; overflow: hidden; white-space: nowrap; }
+.medit .meta .speaker { overflow: hidden; text-overflow: ellipsis; }
+.medit .meta .grow { flex: 1; }
+.chip { height: 26px; padding: 0 10px; border-radius: 13px; font-size: 13px; }
+.chip.notes { color: var(--discuss); border-color: var(--discuss); }
+.medit textarea { min-height: 0; resize: none; font-size: 16px; line-height: 1.5; padding: 6px 8px; }
+#app.edited textarea { border-color: var(--edited); }
+.mrow { display: flex; gap: 10px; align-items: flex-start; }
+.mrow canvas { width: 216px; max-width: 56%; image-rendering: pixelated; background: #000; border-radius: 3px; flex: none; }
+.mside { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; min-width: 0; }
+.mside .checks { font-size: 12.5px; }
+.medit .conflict { color: var(--warn); font-size: 13px; }
+
+/* arrows */
+.mnav { flex: none; display: flex; gap: 10px; padding: 4px 10px; }
+.arrow { flex: 1; height: 50px; font-size: 22px; border-radius: 10px; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.arrow:active:not(:disabled) { background: var(--line); }
+
+/* fast: stage menu + slider */
+.mfast { flex: none; display: flex; align-items: center; gap: 10px; padding: 4px 10px 10px; }
+.mfast select { flex: none; max-width: 110px; height: 36px; }
+.scrub { position: relative; flex: 1; height: 36px; }
+.ticks { position: absolute; left: 14px; right: 14px; top: 8px; bottom: 8px; pointer-events: none; }
+.ticks span { position: absolute; top: 0; bottom: 0; width: 1px; background: var(--muted); opacity: .5; }
+.ticks span.edit { width: 2px; top: 3px; bottom: 3px; background: var(--edited); opacity: 1; }
+.scrub input[type=range] { position: relative; width: 100%; height: 36px; margin: 0; background: transparent; -webkit-appearance: none; appearance: none; touch-action: none; }
+.scrub input[type=range]::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: var(--line); }
+.scrub input[type=range]::-moz-range-track { height: 6px; border-radius: 3px; background: var(--line); }
+.scrub input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -11px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); }
+.scrub input[type=range]::-moz-range-thumb { width: 22px; height: 22px; border-radius: 50%; background: var(--accent); border: 3px solid var(--bg); }
+.tip {
+  position: absolute; bottom: 40px; transform: translateX(-50%); width: 180px; padding: 6px 8px; border-radius: 8px;
+  background: var(--panel); border: 1px solid var(--muted); font-size: 12.5px; line-height: 1.35; pointer-events: none;
+  display: flex; flex-direction: column; gap: 2px; box-shadow: 0 4px 14px rgba(0, 0, 0, .5);
+}
+.tip span { color: var(--muted); display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+
+/* while typing (keyboard up): the screenshot gets the room of the slider and the font preview */
+body.typing .mfast, body.typing .mrow canvas { display: none; }
+
+/* sheets */
+.sheet { position: fixed; inset: 0; z-index: 8; background: rgba(0, 0, 0, .6); display: flex; align-items: flex-end; justify-content: center; }
+.sheet .panel {
+  width: 100%; max-width: 720px; max-height: 88%; overflow: auto; background: var(--panel); border-radius: 14px 14px 0 0;
+  padding: 14px 16px calc(18px + env(safe-area-inset-bottom)); display: flex; flex-direction: column; gap: 12px;
+}
+.sheethead { display: flex; align-items: center; justify-content: space-between; font-size: 16px; }
+.sheet label:not(.check):not(.button) { display: flex; align-items: center; justify-content: space-between; gap: 12px; color: var(--muted); }
+.sheet label select { flex: 1; max-width: 220px; height: 38px; }
+.sheet input[type=search] { height: 40px; min-width: 0; font-size: 16px; }
+.sheet .check { display: flex; align-items: center; gap: 10px; min-height: 32px; }
+.sheet .check input { width: 20px; height: 20px; }
+.fcount, .sheet .mode { color: var(--muted); font-size: 13px; margin: 0; }
+.sheetbtns { display: flex; flex-wrap: wrap; gap: 8px; }
+.sheetbtns > * { height: 40px; display: inline-flex; align-items: center; }
+.listlink { color: var(--accent); font-size: 14px; }
+#info dl { display: grid; grid-template-columns: auto 1fr; gap: 4px 12px; margin: 0; font-size: 14px; }
+#info dt { color: var(--muted); }
+#info dd { margin: 0; overflow-wrap: anywhere; }
+#info h3 { font-size: 13px; color: var(--muted); font-weight: 400; margin: 6px 0 -4px; }
+#info .script, #info .jp { white-space: pre-wrap; font-size: 15px; }
+#info .stale { color: var(--warn); margin: 0; font-size: 14px; }
+
+.toast {
+  position: fixed; left: 50%; top: calc(54px + env(safe-area-inset-top)); transform: translateX(-50%); z-index: 9;
+  width: max-content; max-width: 92vw; padding: 8px 14px; border-radius: 10px; background: var(--panel);
+  border: 1px solid var(--accent); font-size: 14px; box-shadow: 0 4px 14px rgba(0, 0, 0, .5);
+}
+#lightbox img { width: 100vw; max-width: none; }
+
+/* phone on its side: screenshot on the left, everything else on the right */
+@media (orientation: landscape) and (max-height: 560px) {
+  #app {
+    max-width: none; display: grid; grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: auto minmax(0, 1fr) auto auto; grid-template-areas: "shot top" "shot edit" "shot nav" "shot fast";
+  }
+  .mshot { grid-area: shot; height: 100%; aspect-ratio: 16 / 15; border-right: 1px solid var(--line); }
+  .mtop { grid-area: top; }
+  .medit { grid-area: edit; border-top: 0; overflow: auto; }
+  .mnav { grid-area: nav; }
+  .mfast { grid-area: fast; }
+  .arrow { height: 40px; }
+  #lightbox img { width: auto; height: 100vh; }
+}

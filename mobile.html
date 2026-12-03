@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+<meta name="theme-color" content="#16161a">
+<title>A Taxing Woman: dialogue review (phone)</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="mobile.css">
+</head>
+<body class="phone">
+<div id="app">
+  <div class="mtop">
+    <button id="menuBtn" class="icon" aria-label="Filters and options">☰</button>
+    <div id="where" class="where"></div>
+    <button id="saveState" class="savestate" type="button"></button>
+  </div>
+  <div id="shot" class="mshot">
+    <img id="shotImg" alt="">
+    <div id="noShot" class="none" hidden>No screenshot: the playtest never showed this line</div>
+    <div id="loading" class="none">Loading…</div>
+  </div>
+  <section class="medit">
+    <div class="meta" id="meta"></div>
+    <textarea id="text" rows="2" spellcheck="true" aria-label="English text"></textarea>
+    <div class="mrow">
+      <canvas id="preview" width="144" height="64"></canvas>
+      <div class="mside">
+        <div id="checks" class="checks"></div>
+        <button id="revert" type="button" hidden>Revert</button>
+      </div>
+    </div>
+    <div id="conflict" class="conflict" hidden></div>
+  </section>
+  <nav class="mnav">
+    <button id="prev" class="arrow" aria-label="Previous line">◀</button>
+    <button id="next" class="arrow" aria-label="Next line">▶</button>
+  </nav>
+  <div class="mfast">
+    <select id="jump" aria-label="Jump to stage"></select>
+    <div class="scrub">
+      <div id="ticks" class="ticks"></div>
+      <input id="scrub" type="range" min="0" max="0" value="0" aria-label="Move through the lines">
+      <div id="tip" class="tip" hidden></div>
+    </div>
+  </div>
+</div>
+
+<div id="sheet" class="sheet" hidden>
+  <div class="panel">
+    <div class="sheethead"><b>Lines to go through</b><button id="sheetClose" class="icon" aria-label="Close">✕</button></div>
+    <label>Stage <select id="fStage"></select></label>
+    <label>Status <select id="fStatus">
+      <option value="">Any status</option>
+      <option value="discuss">discuss</option>
+      <option value="draft">draft</option>
+      <option value="reviewed">reviewed</option>
+      <option value="final">final</option>
+    </select></label>
+    <input id="fSearch" type="search" placeholder="Search text, speaker, line id…" aria-label="Search">
+    <label class="check"><input type="checkbox" id="fEdited"> Only lines I edited</label>
+    <label class="check"><input type="checkbox" id="fNotes"> Only lines with notes</label>
+    <label class="check"><input type="checkbox" id="fStock"> Include stock replies</label>
+    <div id="fCount" class="fcount"></div>
+    <div class="sheetbtns">
+      <button id="saveNow" class="primary" type="button">Save now</button>
+      <button id="download" type="button">Download edits</button>
+      <label class="button">Load edits<input type="file" id="load" accept=".json,application/json" hidden></label>
+    </div>
+    <div id="mode" class="mode"></div>
+    <a class="listlink" href="index.html?list">Open the list view</a>
+  </div>
+</div>
+
+<div id="info" class="sheet" hidden>
+  <div class="panel">
+    <div class="sheethead"><b id="infoTitle"></b><button id="infoClose" class="icon" aria-label="Close">✕</button></div>
+    <div id="infoBody"></div>
+  </div>
+</div>
+
+<div id="lightbox" hidden><img alt=""></div>
+<script src="core.js"></script>
+<script src="mobile.js"></script>
+</body>
+</html>
